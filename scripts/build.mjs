@@ -4,6 +4,11 @@ import { content } from "../src/content.mjs";
 import { site } from "../src/site.mjs";
 
 const destination = resolve("_site");
+const updated = (locale) =>
+  new Intl.DateTimeFormat(locale, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(site.updated));
 const escape = (value) =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -17,7 +22,7 @@ const labels = {
     support: "Assistance",
     home: "Accueil",
     toc: "Dans cette page",
-    updated: "Mis à jour le 26 octobre 2026",
+    updated: `Mis à jour le ${updated("fr-FR")}`,
     skip: "Aller au contenu",
     lang: "Choose English",
     note: "À retenir",
@@ -30,7 +35,7 @@ const labels = {
     support: "Support",
     home: "Home",
     toc: "On this page",
-    updated: "Updated October 26, 2026",
+    updated: `Updated ${updated("en-US")}`,
     skip: "Skip to content",
     lang: "Choisir le français",
     note: "At a glance",

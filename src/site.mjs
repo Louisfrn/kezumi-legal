@@ -3,7 +3,7 @@ export const site = {
   updated: "2026-10-26",
   publisher: {
     name: "M. Fournier",
-    email: "fournier.louis03@gmail.com",
+    email: "kezumi.app@gmail.com",
   },
 };
 
